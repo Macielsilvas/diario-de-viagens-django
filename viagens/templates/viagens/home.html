@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Viagens</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .card{
+            background-color: white;
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn{
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover{
+            background-color: #2980b9;
+        }
+
+        .favorita{
+            color: goldenrod;
+            font-weight: bold;
+        }
+
+        .lembranca{
+            display: none;
+            margin-top: 15px;
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>🧳 Diário de Viagens</h1>
+
+    {% for viagem in viagens %}
+
+    <div class="card">
+
+        <h2>{{ viagem.destino }}</h2>
+
+        <p>
+            🌎 <strong>Continente:</strong>
+            {{ viagem.continente }}
+        </p>
+
+        <p>
+            📅 <strong>Dias:</strong>
+            {{ viagem.dias }}
+        </p>
+
+        <p>
+            📝 {{ viagem.descricao }}
+        </p>
+
+        {% if viagem.favorita %}
+
+            <p class="favorita">
+                ⭐ Viagem Favorita
+            </p>
+
+        {% else %}
+
+            <a class="btn"
+               href="{% url 'favoritar' viagem.id %}">
+                ⭐ Favoritar
+            </a>
+
+        {% endif %}
+
+        <br><br>
+
+        <button
+            class="btn"
+            onclick="mostrarLembranca('lembranca{{ viagem.id }}')">
+
+            📸 Mostrar Lembranças
+
+        </button>
+
+        <div
+            class="lembranca"
+            id="lembranca{{ viagem.id }}">
+
+            <h3>📸 Lembranças da viagem</h3>
+
+            <p>Destino visitado: {{ viagem.destino }}</p>
+
+            <p>Continente: {{ viagem.continente }}</p>
+
+            <p>Uma experiência inesquecível!</p>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="card">
+
+        <h2>Nenhuma viagem cadastrada.</h2>
+
+        <p>
+            Cadastre viagens pelo painel administrativo.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+    <script>
+
+        function mostrarLembranca(id){
+
+            let elemento = document.getElementById(id);
+
+            if(elemento.style.display === "block"){
+                elemento.style.display = "none";
+            }
+            else{
+                elemento.style.display = "block";
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
